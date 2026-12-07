@@ -1,0 +1,4 @@
+.env
+*.kubeconfig
+kubeconfig*
+.DS_Store

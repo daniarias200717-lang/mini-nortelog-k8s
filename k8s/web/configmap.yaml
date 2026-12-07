@@ -1,0 +1,22 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: web-html
+  namespace: mini-nortelog
+  labels:
+    app: web
+    part-of: mini-nortelog
+data:
+  index.html: |
+    <!DOCTYPE html>
+    <html lang="es">
+    <head>
+      <meta charset="UTF-8">
+      <title>NorteLog - Web Corporativa</title>
+    </head>
+    <body>
+      <h1>NorteLog</h1>
+      <p>Responsable: Daniel Arias </p>
+      <p>Fecha: 2026-12-07</p>
+    </body>
+    </html>

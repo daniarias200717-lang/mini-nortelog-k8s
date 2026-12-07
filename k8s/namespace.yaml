@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: mini-nortelog
+  labels:
+    app: namespace
+    part-of: mini-nortelog

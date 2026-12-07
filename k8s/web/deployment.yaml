@@ -1,0 +1,40 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web
+  namespace: mini-nortelog
+  labels:
+    app: web
+    part-of: mini-nortelog
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: web
+      part-of: mini-nortelog
+  template:
+    metadata:
+      labels:
+        app: web
+        part-of: mini-nortelog
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:1.27.3-alpine
+          ports:
+            - containerPort: 80
+          volumeMounts:
+            - name: html-volume
+              mountPath: /usr/share/nginx/html/index.html
+              subPath: index.html
+          resources:
+            requests:
+              cpu: "50m"
+              memory: "64Mi"
+            limits:
+              cpu: "200m"
+              memory: "128Mi"
+      volumes:
+        - name: html-volume
+          configMap:
+            name: web-html
