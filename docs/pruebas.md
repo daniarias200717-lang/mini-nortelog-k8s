@@ -23,7 +23,7 @@ Resultado: actualización progresiva y vuelta a la v1.10.3.
     k3d node stop k3d-mini-nortelog-agent-1
     kubectl get pods -n mini-nortelog -o wide -w
     k3d node start k3d-mini-nortelog-agent-1
-Resultado: tras unos 5 minutos se marcó para borrar el Pod de envios del nodo parado y se creó otro en agent-0. Las tres URLs respondían al terminar.
+Resultado: con el nodo parado, web y envios respondian (200) y Adminer daba 503. Unos minutos despues se crearon Pods nuevos en otros nodos y las tres URLs respondian. PostgreSQL quedo en Pending porque su volumen local-path esta en agent-1.
 
 ## 6. Persistencia (tabla envios con 3 filas)
 | Caso | Acción | ¿Sobreviven los datos? |
