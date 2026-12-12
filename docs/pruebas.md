@@ -1,0 +1,40 @@
+# Pruebas
+
+## 1. Autorreparación
+    kubectl delete pod <pod-web> -n mini-nortelog
+Resultado: se borró web-767b484b56-c4p2z y a los 9 s ya estaba Running web-767b484b56-nvrlc.
+
+## 2. Reparto de carga
+    for i in $(seq 10); do curl -s -H "Host: envios.nortelog.localhost" http://localhost:8080 | grep Hostname; done
+Resultado: las 10 peticiones se repartieron entre los Pods qfqf9 y m8wvd.
+
+## 3. Escalado
+    kubectl scale deploy/envios -n mini-nortelog --replicas=5
+    kubectl scale deploy/envios -n mini-nortelog --replicas=2
+Resultado: pasó a 5 Pods Running y después a 2.
+
+## 4. Actualización y vuelta atrás
+    kubectl set image deploy/envios whoami=traefik/whoami:v1.11.0 -n mini-nortelog
+    kubectl rollout status deploy/envios -n mini-nortelog
+    kubectl rollout undo deploy/envios -n mini-nortelog
+Resultado: actualización progresiva y vuelta a la v1.10.3.
+
+## 5. Caída de un nodo
+    k3d node stop k3d-mini-nortelog-agent-1
+    kubectl get pods -n mini-nortelog -o wide -w
+    k3d node start k3d-mini-nortelog-agent-1
+Resultado: tras unos 5 minutos se marcó para borrar el Pod de envios del nodo parado y se creó otro en agent-0. Las tres URLs respondían al terminar.
+
+## 6. Persistencia (tabla envios con 3 filas)
+| Caso | Acción | ¿Sobreviven los datos? |
+|---|---|---|
+| a | Borrar el Pod de PostgreSQL | Sí |
+| b | make stop y make start | Sí |
+| c | make destroy y volver a desplegar | No: relation "envios" does not exist |
+
+local-path guarda los datos dentro del nodo, que es un contenedor Docker. Al destruir el clúster se borran los nodos y sus volúmenes.
+
+## 7. Reconstrucción total
+    make destroy
+    time make cluster images secret deploy test
+Resultado: las tres URLs funcionando en 4 min 59 s. Sin make images, PostgreSQL superaba el tiempo de espera al descargar la imagen.
