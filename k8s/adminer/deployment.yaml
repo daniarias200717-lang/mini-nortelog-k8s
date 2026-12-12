@@ -23,6 +23,9 @@ spec:
           image: adminer:4.8.1
           ports:
             - containerPort: 8080
+          env:
+            - name: ADMINER_DEFAULT_SERVER
+              value: postgres
           resources:
             requests:
               cpu: "50m"

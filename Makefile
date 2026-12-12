@@ -24,10 +24,10 @@ secret:
 
 deploy:
 	kubectl apply -k k8s/
-	kubectl rollout status deployment/web -n $(NAMESPACE) --timeout=120s
-	kubectl rollout status deployment/envios -n $(NAMESPACE) --timeout=120s
-	kubectl rollout status deployment/postgres -n $(NAMESPACE) --timeout=120s
-	kubectl rollout status deployment/adminer -n $(NAMESPACE) --timeout=120s
+	kubectl rollout status deployment/web -n $(NAMESPACE) --timeout=300s
+	kubectl rollout status deployment/envios -n $(NAMESPACE) --timeout=300s
+	kubectl rollout status deployment/postgres -n $(NAMESPACE) --timeout=300s
+	kubectl rollout status deployment/adminer -n $(NAMESPACE) --timeout=300s
 
 test:
 	curl -sf --retry 30 --retry-delay 5 --retry-all-errors -H "Host: web.nortelog.localhost" http://localhost:8080 | grep -qi "NorteLog"
@@ -38,7 +38,9 @@ images:
 	for img in $(IMAGES); do \
 		docker pull $$img; \
 	done
-	k3d image import $(IMAGES) -c $(CLUSTER_NAME)
+	docker save --platform linux/amd64 $(IMAGES) -o images.tar
+	k3d image import images.tar -c $(CLUSTER_NAME)
+	rm images.tar
 
 stop:
 	k3d cluster stop $(CLUSTER_NAME)
