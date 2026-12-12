@@ -30,9 +30,9 @@ deploy:
 	kubectl rollout status deployment/adminer -n $(NAMESPACE) --timeout=120s
 
 test:
-	curl -sf -H "Host: web.nortelog.localhost" http://localhost:8080 | grep -qi "NorteLog"
-	curl -sf -H "Host: envios.nortelog.localhost" http://localhost:8080 | grep -qi "Hostname:"
-	curl -sf -H "Host: adminer.nortelog.localhost" http://localhost:8080 | grep -qi "Adminer"
+	curl -sf --retry 30 --retry-delay 5 --retry-all-errors -H "Host: web.nortelog.localhost" http://localhost:8080 | grep -qi "NorteLog"
+	curl -sf --retry 30 --retry-delay 5 --retry-all-errors -H "Host: envios.nortelog.localhost" http://localhost:8080 | grep -qi "Hostname:"
+	curl -sf --retry 30 --retry-delay 5 --retry-all-errors -H "Host: adminer.nortelog.localhost" http://localhost:8080 | grep -qi "Adminer"
 
 images:
 	for img in $(IMAGES); do \
