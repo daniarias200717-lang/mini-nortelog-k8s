@@ -64,11 +64,11 @@ Probado en WSL2 con Ubuntu. También se necesitan `make` y el puerto 8080 libre.
 
 | Requisito | Versión probada |
 |---|---|
-| Docker | COMPLETAR |
-| k3d | COMPLETAR |
-| kubectl | COMPLETAR |
+| Docker | 29.10.1 |
+| k3d | v5.9.0 |
+| kubectl | v1.37.3 |
 
-Memoria usada por el clúster: COMPLETAR.
+Memoria usada por el clúster: unos 1,1 GiB.
 
 ## Cómo levantarlo
 
